@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" viewBox="0 0 520 360" role="img" aria-labelledby="title desc">
+    <title id="title">Illustration de vin LA VIGNE</title>
+    <desc id="desc">Illustration vectorielle minimaliste d'une bouteille de vin, d'un verre et d'une interface d'administration.</desc>
+    <rect width="520" height="360" rx="18" fill="#F8F5F0"/>
+    <circle cx="394" cy="88" r="54" fill="#EFE8DC"/>
+    <circle cx="132" cy="274" r="62" fill="#EFE8DC"/>
+    <path d="M72 300H448" stroke="#D9D0C3" stroke-width="2" stroke-linecap="round"/>
+
+    <rect x="78" y="72" width="202" height="142" rx="12" fill="#FFFFFF" stroke="#D8D1C7" stroke-width="2"/>
+    <rect x="78" y="72" width="202" height="34" rx="12" fill="#5A0F1B"/>
+    <circle cx="101" cy="89" r="5" fill="#C9A227"/>
+    <circle cx="119" cy="89" r="5" fill="#F8F5F0"/>
+    <circle cx="137" cy="89" r="5" fill="#F8F5F0"/>
+    <rect x="103" y="126" width="134" height="10" rx="5" fill="#EEE8DF"/>
+    <rect x="103" y="150" width="86" height="10" rx="5" fill="#EEE8DF"/>
+    <rect x="103" y="174" width="128" height="12" rx="6" fill="#C9A227"/>
+    <rect x="198" y="146" width="46" height="46" rx="8" fill="#F3EFE8" stroke="#D8D1C7" stroke-width="2"/>
+    <path d="M210 169L219 178L234 158" fill="none" stroke="#5A0F1B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M341 88H379V132C379 145 371 154 360 157V230H380V246H340V230H360V157C349 154 341 145 341 132V88Z" fill="#FFFFFF" stroke="#5A0F1B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M347 125C354 135 368 135 375 125V138C375 148 369 154 360 154C351 154 345 148 345 138V125H347Z" fill="#C9A227"/>
+
+    <path d="M310 114C310 98 321 88 338 88H370C387 88 398 98 398 114V275C398 292 386 304 369 304H339C322 304 310 292 310 275V114Z" fill="#5A0F1B"/>
+    <path d="M332 50H376V96H332V50Z" fill="#5A0F1B"/>
+    <path d="M337 40H371V58H337V40Z" fill="#C9A227"/>
+    <path d="M326 142H382V232H326V142Z" fill="#FFFFFF" opacity="0.95"/>
+    <path d="M338 160H370" stroke="#C9A227" stroke-width="4" stroke-linecap="round"/>
+    <path d="M338 180H370" stroke="#E3D8C5" stroke-width="4" stroke-linecap="round"/>
+    <path d="M338 200H370" stroke="#E3D8C5" stroke-width="4" stroke-linecap="round"/>
+    <text x="354" y="225" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="900" fill="#5A0F1B">LV</text>
+
+    <path d="M219 258C236 245 258 245 275 258" stroke="#1E1E1E" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="247" cy="214" r="28" fill="#1E1E1E"/>
+    <path d="M233 246H262C276 246 287 257 287 271V302H208V271C208 257 219 246 233 246Z" fill="#C9A227"/>
+    <path d="M287 276L322 255" stroke="#1E1E1E" stroke-width="10" stroke-linecap="round"/>
+    <path d="M207 276L176 254" stroke="#1E1E1E" stroke-width="10" stroke-linecap="round"/>
+    <rect x="143" y="230" width="55" height="32" rx="8" fill="#FFFFFF" stroke="#D8D1C7" stroke-width="2"/>
+    <path d="M154 246H187" stroke="#5A0F1B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M154 254H176" stroke="#C9A227" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -9,48 +9,48 @@ class HomeController extends Controller
     public function index(): View
     {
         $categories = [
-            ['name' => 'Vins rouges', 'short' => 'VR'],
-            ['name' => 'Vins blancs', 'short' => 'VB'],
-            ['name' => 'Champagnes', 'short' => 'CH'],
-            ['name' => 'Whiskies', 'short' => 'WH'],
-            ['name' => 'Liqueurs', 'short' => 'LQ'],
-            ['name' => 'Packs cadeaux', 'short' => 'PC'],
+            ['name' => __('site.categories.red_wines'), 'short' => 'VR'],
+            ['name' => __('site.categories.white_wines'), 'short' => 'VB'],
+            ['name' => __('site.categories.champagnes'), 'short' => 'CH'],
+            ['name' => __('site.categories.whiskies'), 'short' => 'WH'],
+            ['name' => __('site.categories.liqueurs'), 'short' => 'LQ'],
+            ['name' => __('site.categories.gift_packs'), 'short' => 'PC'],
         ];
 
         $products = [
             [
                 'name' => 'Moët & Chandon Brut Impérial',
-                'category' => 'Champagne',
+                'category' => __('site.product_categories.champagne'),
                 'price' => '85 USD',
                 'tone' => 'champagne',
             ],
             [
                 'name' => 'Johnnie Walker Black Label',
-                'category' => 'Whisky',
+                'category' => __('site.product_categories.whisky'),
                 'price' => '45 USD',
                 'tone' => 'whisky',
             ],
             [
                 'name' => 'Château Margaux Rouge',
-                'category' => 'Vin rouge',
+                'category' => __('site.product_categories.red_wine'),
                 'price' => '120 USD',
                 'tone' => 'wine',
             ],
             [
                 'name' => 'Baileys Original',
-                'category' => 'Liqueur',
+                'category' => __('site.product_categories.liqueur'),
                 'price' => '35 USD',
                 'tone' => 'liqueur',
             ],
             [
                 'name' => 'Veuve Clicquot Brut',
-                'category' => 'Champagne',
+                'category' => __('site.product_categories.champagne'),
                 'price' => '95 USD',
                 'tone' => 'champagne',
             ],
             [
                 'name' => "Jack Daniel's Old No.7",
-                'category' => 'Whisky',
+                'category' => __('site.product_categories.whisky'),
                 'price' => '40 USD',
                 'tone' => 'whisky',
             ],
@@ -58,20 +58,20 @@ class HomeController extends Controller
 
         $benefits = [
             [
-                'title' => 'Produits authentiques',
-                'description' => 'Une sélection premium pensée pour garantir origine, qualité et confiance.',
+                'title' => __('site.benefits.authentic_title'),
+                'description' => __('site.benefits.authentic_description'),
             ],
             [
-                'title' => 'Livraison rapide',
-                'description' => 'Des livraisons à domicile prévues pour servir vos commandes sans friction.',
+                'title' => __('site.benefits.delivery_title'),
+                'description' => __('site.benefits.delivery_description'),
             ],
             [
-                'title' => 'Paiement flexible',
-                'description' => 'Paiement à la commande ou à la livraison, avec Mobile Money prévu.',
+                'title' => __('site.benefits.payment_title'),
+                'description' => __('site.benefits.payment_description'),
             ],
             [
-                'title' => 'Service client disponible',
-                'description' => 'Un accompagnement clair pour choisir, commander et suivre vos achats.',
+                'title' => __('site.benefits.support_title'),
+                'description' => __('site.benefits.support_description'),
             ],
         ];
 

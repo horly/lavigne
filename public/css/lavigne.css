@@ -158,6 +158,35 @@ a {
     background: rgba(255, 255, 255, 0.24);
 }
 
+.language-switch,
+.auth-language-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem;
+    border: 1px solid rgba(201, 162, 39, 0.35);
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.language-switch a,
+.auth-language-switch a {
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    padding: 0.45rem 0.5rem;
+    text-transform: uppercase;
+}
+
+.language-switch a.active,
+.language-switch a:hover,
+.auth-language-switch a.active,
+.auth-language-switch a:hover {
+    color: var(--lavigne-black);
+    background: var(--lavigne-gold);
+}
+
 .admin-nav-link {
     color: rgba(255, 255, 255, 0.92);
     font-size: 0.75rem;
@@ -964,16 +993,7 @@ a {
 }
 
 .admin-login-intro::after {
-    content: "";
-    position: absolute;
-    right: 12%;
-    bottom: -70px;
-    width: 170px;
-    height: 420px;
-    border-radius: 42px 42px 18px 18px;
-    background: linear-gradient(90deg, #100706, #C56D19 50%, #190907);
-    opacity: 0.34;
-    filter: blur(0.2px);
+    display: none;
 }
 
 .admin-brand {
@@ -1067,6 +1087,16 @@ a {
     justify-content: center;
     padding: clamp(2rem, 4vw, 3.5rem);
     background: #FFFFFF;
+}
+
+.auth-language-switch {
+    align-self: flex-end;
+    margin-bottom: 1.5rem;
+    background: #FFFFFF;
+}
+
+.auth-language-switch a {
+    color: var(--lavigne-bordeaux);
 }
 
 .admin-form-heading {

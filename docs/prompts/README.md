@@ -297,3 +297,48 @@ G:/PRESTAVICE/LA VIGNE/LOGO AND TOOLS/LOGOpng.png
 
 - Verifier visuellement la taille du logo dans la navbar, le footer et la page admin.
 - Supprimer plus tard l'ancien fichier `public/images/logo-lavigne.jpeg` si la version JPEG n'est plus utile.
+
+## 2026-04-27 - Mise en place UTF-8 et multilingue FR/EN
+
+### Prompt important
+
+```text
+Utilise UTF-8 pour l'accentuation des textes et je souhaite que la plateforme soit multi langue français et anglais.
+
+Propose le changement de langue sur toutes les pages même la page login.
+
+sur la page login utilise une illustration de vin en arriere plan si possible utilise meme undraw
+```
+
+### Decisions principales
+
+- Mise en place d'une base multilingue Laravel avec fichiers de traduction `lang/fr/site.php` et `lang/en/site.php`.
+- Locale par defaut definie sur `fr`, fallback sur `en`.
+- Ajout d'une route de changement de langue : `/langue/{locale}`.
+- Ajout d'un middleware `SetLocale` qui lit la langue depuis la session.
+- Ajout d'un switch de langue visible sur la page d'accueil et sur la page login admin.
+- Remplacement des textes visibles par des cles de traduction afin de mieux gerer l'UTF-8 et les accents.
+- Illustration vin locale en CSS sur la page login, inspiree d'un style simple type undraw, sans dependance externe.
+
+### Modifications apportees
+
+- Ajout de `app/Http/Middleware/SetLocale.php`.
+- Modification de `bootstrap/app.php`.
+- Modification de `routes/web.php`.
+- Modification de `config/app.php`.
+- Modification de `.env` et `.env.example` pour utiliser `APP_LOCALE=fr`.
+- Ajout de `lang/fr/site.php`.
+- Ajout de `lang/en/site.php`.
+- Modification de `app/Http/Controllers/HomeController.php`.
+- Modification de `resources/views/layouts/public.blade.php`.
+- Modification de `resources/views/layouts/admin-auth.blade.php`.
+- Modification de `resources/views/home.blade.php`.
+- Modification de `resources/views/admin/auth/login.blade.php`.
+- Modification de `public/css/lavigne.css`.
+- Mise a jour de `tests/Feature/ExampleTest.php`.
+
+### Prochaines taches
+
+- Ajouter plus tard un switch de langue dans un layout partage si d'autres pages sont creees.
+- Completer les traductions quand les pages catalogue, panier, commande et admin reel seront ajoutees.
+- Remplacer l'illustration CSS par une illustration officielle si une direction graphique precise est fournie.

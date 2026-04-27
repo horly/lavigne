@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'LA VIGNE - Votre cave premium en ligne')
+@section('title', __('site.meta.home_title'))
 
 @section('content')
     <header class="site-header fixed-top">
@@ -10,30 +10,34 @@
                     <img src="{{ asset('images/logo-lavigne.png') }}" alt="LA VIGNE - Vins & Whiskys">
                 </a>
 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Afficher le menu">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="{{ __('site.nav.categories') }}">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <div class="collapse navbar-collapse main-navigation" id="mainNavigation">
                     <ul class="navbar-nav primary-menu mb-2 mb-xl-0">
-                        <li class="nav-item"><a class="nav-link active" href="{{ route('home') }}">Accueil</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#produits">Produits</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#promotions">Promotions</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#livraison">Livraison</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="{{ route('home') }}">{{ __('site.nav.home') }}</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#produits">{{ __('site.nav.products') }}</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#categories">{{ __('site.nav.categories') }}</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#promotions">{{ __('site.nav.promotions') }}</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#livraison">{{ __('site.nav.delivery') }}</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">{{ __('site.nav.contact') }}</a></li>
                     </ul>
 
                     <div class="nav-actions">
                         <form class="nav-search" action="#" role="search">
-                            <label class="visually-hidden" for="site-search">Rechercher</label>
-                            <input id="site-search" type="search" placeholder="Rechercher..." aria-label="Rechercher un produit">
-                            <button type="submit" aria-label="Lancer la recherche">
+                            <label class="visually-hidden" for="site-search">{{ __('site.nav.search_label') }}</label>
+                            <input id="site-search" type="search" placeholder="{{ __('site.nav.search') }}" aria-label="{{ __('site.nav.search_label') }}">
+                            <button type="submit" aria-label="{{ __('site.nav.search_submit') }}">
                                 <span class="search-icon"></span>
                             </button>
                         </form>
+                        <div class="language-switch" aria-label="{{ __('site.language.label') }}">
+                            <a href="{{ route('language.switch', 'fr') }}" class="{{ app()->getLocale() === 'fr' ? 'active' : '' }}">{{ __('site.language.fr') }}</a>
+                            <a href="{{ route('language.switch', 'en') }}" class="{{ app()->getLocale() === 'en' ? 'active' : '' }}">{{ __('site.language.en') }}</a>
+                        </div>
                         <span class="nav-divider"></span>
-                        <a href="{{ route('admin.login') }}" class="admin-nav-link">Admin</a>
+                        <a href="{{ route('admin.login') }}" class="admin-nav-link">{{ __('site.nav.admin') }}</a>
                     </div>
                 </div>
             </div>
@@ -43,19 +47,17 @@
     <main>
         <section class="hero-section">
             <div class="hero-content">
-                <p class="section-kicker">Vins & whiskys premium</p>
-                <h1 class="hero-title">LA VIGNE</h1>
-                <p class="hero-subtitle">Votre cave premium en ligne</p>
-                <p class="hero-copy">
-                    Une sélection élégante de vins, champagnes, whiskies, liqueurs et coffrets premium, pensée pour la commande en ligne et la livraison à domicile.
-                </p>
+                <p class="section-kicker">{{ __('site.home.hero_kicker') }}</p>
+                <h1 class="hero-title">{{ __('site.home.hero_title') }}</h1>
+                <p class="hero-subtitle">{{ __('site.home.hero_subtitle') }}</p>
+                <p class="hero-copy">{{ __('site.home.hero_copy') }}</p>
                 <div class="d-flex flex-column flex-sm-row gap-3">
-                    <a href="#produits" class="btn btn-light btn-lg">Decouvrir le catalogue</a>
-                    <a href="#promotions" class="btn btn-outline-light btn-lg">Voir les promotions</a>
+                    <a href="#produits" class="btn btn-light btn-lg">{{ __('site.home.catalog_button') }}</a>
+                    <a href="#promotions" class="btn btn-outline-light btn-lg">{{ __('site.home.promotions_button') }}</a>
                 </div>
             </div>
 
-            <div class="hero-product" aria-label="Bouteille premium LA VIGNE">
+            <div class="hero-product" aria-label="{{ __('site.home.hero_product_label') }}">
                 <div class="glass-shape"></div>
                 <div class="hero-bottle">
                     <span class="bottle-neck"></span>
@@ -63,8 +65,8 @@
                     <span class="bottle-label">LA VIGNE</span>
                 </div>
                 <div class="hero-box">
-                    <span>Selection</span>
-                    <strong>Premium</strong>
+                    <span>{{ __('site.home.selection') }}</span>
+                    <strong>{{ __('site.home.premium') }}</strong>
                 </div>
             </div>
         </section>
@@ -73,19 +75,19 @@
             <div class="container">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-4">
-                        <p class="deal-kicker">Deal de la semaine</p>
-                        <h2>Collection spéciale à prix premium</h2>
+                        <p class="deal-kicker">{{ __('site.home.deal_kicker') }}</p>
+                        <h2>{{ __('site.home.deal_title') }}</h2>
                     </div>
                     <div class="col-lg-5">
                         <div class="countdown">
-                            <div><strong>29</strong><span>Jours</span></div>
-                            <div><strong>23</strong><span>Heures</span></div>
-                            <div><strong>51</strong><span>Minutes</span></div>
-                            <div><strong>41</strong><span>Secondes</span></div>
+                            <div><strong>29</strong><span>{{ __('site.home.days') }}</span></div>
+                            <div><strong>23</strong><span>{{ __('site.home.hours') }}</span></div>
+                            <div><strong>51</strong><span>{{ __('site.home.minutes') }}</span></div>
+                            <div><strong>41</strong><span>{{ __('site.home.seconds') }}</span></div>
                         </div>
                     </div>
                     <div class="col-lg-3 text-lg-end">
-                        <a href="#produits" class="btn btn-outline-gold">Explorer les produits</a>
+                        <a href="#produits" class="btn btn-outline-gold">{{ __('site.home.explore_products') }}</a>
                     </div>
                 </div>
             </div>
@@ -110,10 +112,10 @@
             <div class="container">
                 <div class="section-heading split-heading">
                     <div>
-                        <p class="section-kicker text-muted-kicker">Special items</p>
-                        <h2>Featured <strong>products</strong></h2>
+                        <p class="section-kicker text-muted-kicker">{{ __('site.home.special_items') }}</p>
+                        <h2>{!! __('site.home.featured_products') !!}</h2>
                     </div>
-                    <a href="#produits" class="view-link">Voir plus</a>
+                    <a href="#produits" class="view-link">{{ __('site.home.view_more') }}</a>
                 </div>
 
                 <div class="row g-4">
@@ -133,23 +135,23 @@
                     </div>
                     <div class="col-lg-4">
                         <article class="promo-banner promo-tall">
-                            <span>Produit de la semaine</span>
+                            <span>{{ __('site.home.product_of_week') }}</span>
                             <h3>Jack Daniel's Old No.7</h3>
-                            <p>start from <strong>$99</strong></p>
-                            <a href="#produits" class="btn btn-light">Shop now</a>
+                            <p>{{ __('site.home.start_from') }} <strong>$99</strong></p>
+                            <a href="#produits" class="btn btn-light">{{ __('site.home.shop_now') }}</a>
                         </article>
                     </div>
                     <div class="col-lg-4">
                         <div class="promo-stack">
                             <article class="promo-banner promo-red">
-                                <span>Up to 30% off</span>
+                                <span>{{ __('site.home.up_to_off') }}</span>
                                 <h3>Scotch whisky</h3>
-                                <a href="#produits" class="btn btn-light">Shop now</a>
+                                <a href="#produits" class="btn btn-light">{{ __('site.home.shop_now') }}</a>
                             </article>
                             <article class="promo-banner promo-purple">
-                                <span>Only this week</span>
-                                <h3>Collection champagne</h3>
-                                <a href="#produits" class="btn btn-light">View collection</a>
+                                <span>{{ __('site.home.only_week') }}</span>
+                                <h3>{{ __('site.home.champagne_collection') }}</h3>
+                                <a href="#produits" class="btn btn-light">{{ __('site.home.view_collection') }}</a>
                             </article>
                         </div>
                     </div>
@@ -161,8 +163,8 @@
             <div class="container">
                 <div class="section-heading split-heading">
                     <div>
-                        <p class="section-kicker text-muted-kicker">Nouveautés premium</p>
-                        <h2>Produits <strong>populaires</strong></h2>
+                        <p class="section-kicker text-muted-kicker">{{ __('site.home.new_arrivals') }}</p>
+                        <h2>{!! __('site.home.popular_products') !!}</h2>
                     </div>
                     <div class="product-tabs">
                         <span class="active">Wine</span>
@@ -178,20 +180,20 @@
                             <article class="product-card">
                                 <div class="product-visual">
                                     @if ($loop->first)
-                                        <span class="best-seller">Best seller</span>
+                                        <span class="best-seller">{{ __('site.home.best_seller') }}</span>
                                     @endif
                                     <div class="product-bottle {{ $product['tone'] }}"></div>
                                 </div>
                                 <div class="product-info">
                                     <p class="product-category">{{ $product['category'] }}</p>
                                     <h3>{{ $product['name'] }}</h3>
-                                    <p class="rating">★★★★★ <span>5 avis</span></p>
+                                    <p class="rating">★★★★★ <span>{{ __('site.home.reviews') }}</span></p>
                                     <div class="product-meta">
                                         <strong>{{ $product['price'] }}</strong>
-                                        <span class="stock-badge">En stock</span>
+                                        <span class="stock-badge">{{ __('site.home.in_stock') }}</span>
                                     </div>
                                 </div>
-                                <a href="#" class="product-action">Voir le produit</a>
+                                <a href="#" class="product-action">{{ __('site.home.view_product') }}</a>
                             </article>
                         </div>
                     @endforeach
@@ -202,21 +204,19 @@
         <section class="story-section">
             <div class="story-image"></div>
             <div class="story-content">
-                <p class="section-kicker text-muted-kicker">Who we are</p>
-                <h2>Best online <strong>liquor store</strong></h2>
-                <h3>Marketplace premium pour boissons d'exception</h3>
-                <p>
-                    LA VIGNE construit une expérience de cave en ligne moderne pour proposer vins, whiskies, champagnes, liqueurs et coffrets premium avec livraison à domicile.
-                </p>
-                <a href="#livraison" class="btn btn-outline-gold">Learn more</a>
+                <p class="section-kicker text-muted-kicker">{{ __('site.home.who_we_are') }}</p>
+                <h2>{{ __('site.home.best_store') }}</h2>
+                <h3>{{ __('site.home.marketplace') }}</h3>
+                <p>{{ __('site.home.story') }}</p>
+                <a href="#livraison" class="btn btn-outline-gold">{{ __('site.home.learn_more') }}</a>
             </div>
         </section>
 
         <section id="livraison" class="section-pad benefits-section">
             <div class="container">
                 <div class="section-heading">
-                    <p class="section-kicker text-muted-kicker">Our benefits</p>
-                    <h2>Pourquoi choisir <strong>LA VIGNE</strong></h2>
+                    <p class="section-kicker text-muted-kicker">{{ __('site.home.benefits_kicker') }}</p>
+                    <h2>{{ __('site.home.why_choose') }}</h2>
                 </div>
 
                 <div class="row g-4">
@@ -231,13 +231,11 @@
                     @endforeach
                 </div>
 
-                <p class="delivery-note">
-                    Livraison à domicile, paiement à la commande ou à la livraison. Paiement Mobile Money prévu : Orange Money, M-Pesa, Airtel Money, Afri Money.
-                </p>
+                <p class="delivery-note">{{ __('site.home.delivery_note') }}</p>
             </div>
         </section>
 
-        <section class="brand-strip" aria-label="Marques premium">
+        <section class="brand-strip" aria-label="{{ __('site.home.brands_label') }}">
             <span>Moët & Chandon</span>
             <span>Jack Daniel's</span>
             <span>Johnnie Walker</span>
@@ -256,36 +254,36 @@
                     </a>
                 </div>
                 <div class="col-6 col-lg-3">
-                    <h2 class="footer-title">Customer</h2>
+                    <h2 class="footer-title">{{ __('site.footer.customer') }}</h2>
                     <ul class="footer-links">
-                        <li><a href="#">Help Center</a></li>
-                        <li><a href="#">Track My Order</a></li>
-                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">{{ __('site.footer.help_center') }}</a></li>
+                        <li><a href="#">{{ __('site.footer.track_order') }}</a></li>
+                        <li><a href="#">{{ __('site.footer.return_policy') }}</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-lg-3">
-                    <h2 class="footer-title">Quick links</h2>
+                    <h2 class="footer-title">{{ __('site.footer.quick_links') }}</h2>
                     <ul class="footer-links">
-                        <li><a href="{{ route('home') }}">Accueil</a></li>
-                        <li><a href="#produits">Produits</a></li>
-                        <li><a href="#promotions">Promotions</a></li>
-                        <li><a href="#livraison">Livraison</a></li>
+                        <li><a href="{{ route('home') }}">{{ __('site.nav.home') }}</a></li>
+                        <li><a href="#produits">{{ __('site.nav.products') }}</a></li>
+                        <li><a href="#promotions">{{ __('site.nav.promotions') }}</a></li>
+                        <li><a href="#livraison">{{ __('site.nav.delivery') }}</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-3">
-                    <h2 class="footer-title">Contact</h2>
-                    <p>Kinshasa, RDC</p>
-                    <p>+243 000 000 000</p>
-                    <p>contact@lavigne.example</p>
+                    <h2 class="footer-title">{{ __('site.footer.contact') }}</h2>
+                    <p>{{ __('site.footer.address') }}</p>
+                    <p>{{ __('site.footer.phone') }}</p>
+                    <p>{{ __('site.footer.email') }}</p>
                 </div>
             </div>
             <div class="footer-contact-row">
-                <strong>La vente d'alcool est interdite aux mineurs.</strong>
-                <span>À consommer avec modération.</span>
+                <strong>{{ __('site.footer.minor_warning') }}</strong>
+                <span>{{ __('site.footer.moderation') }}</span>
             </div>
             <div class="footer-bottom">
-                <span>&copy; {{ date('Y') }} LA VIGNE. Tous droits reserves.</span>
-                <span>Orange Money · M-Pesa · Airtel Money · Afri Money</span>
+                <span>&copy; {{ date('Y') }} LA VIGNE. {{ __('site.footer.copyright') }}</span>
+                <span>{{ __('site.footer.payments') }}</span>
             </div>
         </div>
     </footer>

@@ -3,8 +3,8 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Connexion a l'espace administrateur LA VIGNE.">
-        <title>@yield('title', 'LA VIGNE ADMIN')</title>
+        <meta name="description" content="@yield('meta_description', __('site.meta.admin_description'))">
+        <title>@yield('title', __('site.meta.admin_title'))</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
