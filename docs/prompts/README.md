@@ -237,6 +237,40 @@ References visuelles fournies :
 - Verifier visuellement le rendu mobile, tablette et desktop dans le navigateur.
 - Prevoir plus tard les pages catalogue, detail produit, panier et commande.
 
+## 2026-04-27 - Workflow de restauration après git clone
+
+### Prompt important
+
+```text
+lorsque je ferai git-clone à la maison je n'aurai plus mon fichier .env, ni ba base de données existance.
+Trouve moi un moyen lorsque je ferai git clone à la maison et je te demande de me restaurer mon fichier .env et de récupérer l'état de la dernière base de données
+```
+
+### Decisions principales
+
+- Ne pas versionner `.env`, car il peut contenir des secrets.
+- Utiliser `.env.example` comme modèle propre pour recréer `.env`.
+- Ne pas versionner les dumps SQL réels, car une base peut contenir des données privées.
+- Ajouter des scripts PowerShell pour sauvegarder et restaurer MariaDB localement.
+- Documenter la procédure complète dans `docs/setup/restore-after-clone.md`.
+
+### Modifications apportées
+
+- Mise à jour de `.env.example` avec `APP_NAME="LA VIGNE"` et `APP_URL=http://localhost:8000`.
+- Ajout de `scripts/restore-env.ps1`.
+- Ajout de `scripts/backup-database.ps1`.
+- Ajout de `scripts/restore-database.ps1`.
+- Ajout de `database/backups/.gitignore`.
+- Ajout de `database/backups/README.md`.
+- Ajout de `docs/setup/restore-after-clone.md`.
+
+### Prochaines tâches
+
+- Ajouter MariaDB/MySQL au PATH Windows pour rendre `mysqldump` accessible.
+- Créer un dump avec `powershell -ExecutionPolicy Bypass -File scripts\backup-database.ps1`.
+- Copier `database/backups/latest.sql` via un moyen privé vers la machine maison.
+- Après `git clone`, recréer `.env`, restaurer le dump, puis lancer `php artisan optimize:clear`.
+
 ## 2026-04-27 - Redesign professionnel de la page login admin
 
 ### Prompt important
